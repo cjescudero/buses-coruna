@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "buses-coruna",
+  "version": "1.0.0",
+  "description": "A Coruña urban-bus skills and a local MCP server for stops, routes, and live arrivals.",
+  "keywords": [
+    "a-coruna",
+    "buses",
+    "public-transport",
+    "mcp",
+    "agent-skills"
+  ]
+}

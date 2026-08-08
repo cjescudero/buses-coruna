@@ -1,0 +1,4 @@
+interface:
+  display_name: "Buses Urbanos A Coruña"
+  short_description: "Paradas, líneas, rutas y llegadas de bus en A Coruña"
+  default_prompt: "Usa $skill-coruna-urban-bus-query para responder sobre paradas, líneas, rutas y llegadas de A Coruña con los datos empaquetados y llamadas vivas solo cuando sean necesarias."

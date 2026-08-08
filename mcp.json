@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "buses-coruna": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp-server/dist/main.js"
+      ],
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "CATALOG_PATH": "${PLUGIN_ROOT}/mcp-server/data/transit-catalog.json"
+      },
+      "cwd": "${PLUGIN_ROOT}/mcp-server"
+    }
+  }
+}

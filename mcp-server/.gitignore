@@ -1,0 +1,9 @@
+node_modules
+!dist/
+dist/*
+!dist/main.js
+!dist/mcp-app.html
+deploy
+.env
+.env.*
+!.env.example

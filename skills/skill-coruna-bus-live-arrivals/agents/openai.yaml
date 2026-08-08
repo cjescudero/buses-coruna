@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bus Arrivals Coruna Data"
+  short_description: "Consulta llegadas de buses por parada, bus y linea"
+  default_prompt: "Usa $skill-coruna-bus-live-arrivals para consultar llegadas concretas en A Coruña ejecutando `python3 scripts/query_arrivals.py` desde la raíz de la skill."
