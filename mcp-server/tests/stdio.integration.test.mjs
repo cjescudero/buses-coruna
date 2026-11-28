@@ -197,11 +197,18 @@ async function startMockTransitApi() {
 
 function runCatalogUpdate(env) {
   return new Promise((resolve, reject) => {
-    const command = process.platform === "win32" ? "npm.cmd" : "npm";
-    const child = spawn(command, ["run", "update:catalog", "--silent"], {
+    // Node refuses to spawn .cmd files without a shell on Windows (EINVAL since
+    // the CVE-2024-27980 fix), so prefer running the npm CLI through node itself.
+    const npmCli = process.env.npm_execpath;
+    const scriptArgs = ["run", "update:catalog", "--silent"];
+    const [command, args] = npmCli
+      ? [process.execPath, [npmCli, ...scriptArgs]]
+      : [process.platform === "win32" ? "npm.cmd" : "npm", scriptArgs];
+    const child = spawn(command, args, {
       cwd: projectDir,
       env: { ...process.env, ...env },
       stdio: ["ignore", "pipe", "pipe"],
+      shell: !npmCli && process.platform === "win32",
     });
     let stdout = "";
     let stderr = "";
